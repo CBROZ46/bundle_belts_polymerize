@@ -4,36 +4,24 @@ plugins {
 }
 
 repositories {
-	maven {
-        url = "https://api.modrinth.com/maven"
-        content {
-            includeGroup "maven.modrinth"
-        }
-    }
-}
-
-loom {
-    splitEnvironmentSourceSets()
-
-    mods {
-        "bundle_belts" {
-            sourceSet sourceSets.main
-            sourceSet sourceSets.client
-        }
-    }
-
-    runs.configureEach {
-		if (name == "datagen") {
-			vmArg "-Dfabric.debug.disableModIds=fixedminecraft"
-		}
-	}
+	maven { url = "https://maven.nucleoid.xyz" }
+	// Add repositories to retrieve artifacts from in here.
+	// You should only use this when depending on other mods because
+	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
+	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
+	// for more information about repositories.
 }
 
 dependencies {
+	implementation "eu.pb4:polymer-core:0.19.1+26.4.1"
+	implementation "eu.pb4:polymer-resource-pack:0.19.1+26.4.1"
+	implementation "eu.pb4:polymer-autohost:0.19.1+26.4.1"
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "eu.pb4:sgui:2.3.0+26.4"
+	compileOnly "eu.pb4:trinkets:4.3.2+26.4.1"
+
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-	implementation "maven.modrinth:jabs-fixed-minecraft:26.3-v4"
 }
 
 processResources {
@@ -66,41 +54,6 @@ jar {
 	from("LICENSE") {
 		rename { "${it}_$projectName"}
 	}
-}
-
-fabricApi {
-	configureDataGeneration() {
-		client = true
-	}
-}
-
-tasks.named("build") {
-    dependsOn("runDatagen")
-}
-
-tasks.named("runClient") {
-    dependsOn("runDatagen")
-}
-
-tasks.named("sourcesJar") {
-    dependsOn("runDatagen")
-}
-
-tasks.named("runDatagen") {
-	def config = file("run/datagen/config/fabric_loader_dependencies.json")
-    doFirst {
-        config.parentFile.mkdirs()
-        config.text = '''{
-            "version": 1,
-            "overrides": {
-                "bundle_belts": {
-                    "-depends": {
-                        "fixedminecraft": ""
-                    }
-                }
-            }
-        }'''
-    }
 }
 
 // configure the maven publication

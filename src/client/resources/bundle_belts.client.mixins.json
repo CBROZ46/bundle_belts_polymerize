@@ -1,6 +1,0 @@
-{
-  "required": true,
-  "package": "dev.jyx.mc.bundlebelts.client.mixin",
-  "client": ["AbstractRecipeBookScreenMixin", "AbstractContainerScreenMixin"],
-  "injectors": { "defaultRequire": 1 }
-}

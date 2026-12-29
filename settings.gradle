@@ -4,10 +4,9 @@ pluginManagement {
 			name = 'Fabric'
 			url = 'https://maven.fabricmc.net/'
 		}
-		mavenCentral()
 		gradlePluginPortal()
 	}
 }
 
 // Should match your modid
-rootProject.name = 'bundle_belts'
+rootProject.name = 'bundle-belts-polymerize'

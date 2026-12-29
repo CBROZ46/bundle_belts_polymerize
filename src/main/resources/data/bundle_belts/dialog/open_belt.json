@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "Bundle Belt",
+  "body": { "type": "minecraft:plain_message", "contents": "" },
+  "columns": 1,
+  "actions": [
+    { "label": "Belt Inventory", "action": { "type": "run_command", "command": "belt" } }
+  ]
+}

@@ -3,6 +3,7 @@ package dev.jyx.mc.bundlebelts.inventory;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.Predicate;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -16,16 +17,16 @@ import net.minecraft.world.item.ItemStack;
 
 @org.jspecify.annotations.NullMarked
 public class SizedStorage extends CustomStorage implements Clearable {
-    private final ItemPredicate allowed;
+    private final Predicate<ItemStack> allowed;
     private final FixedList<@NonNull ItemStack> contents;
     private final Function<Player, Boolean> active;
 
     public SizedStorage(
-        @Nullable ItemPredicate allowed,
+        @Nullable Predicate<ItemStack> allowed,
         int fixedSlots,
         Function<Player, Boolean> active
     ) {
-        this.allowed = BB.nullCoalesce(allowed, ItemPredicate.Builder.item().build());
+        this.allowed = BB.nullCoalesce(allowed, stack -> true);
         this.contents = new FixedList<@NonNull ItemStack>(fixedSlots, ItemStack.EMPTY);
         this.active = active;
     }
