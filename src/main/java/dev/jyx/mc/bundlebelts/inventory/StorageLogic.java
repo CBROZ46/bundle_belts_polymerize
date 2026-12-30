@@ -4,7 +4,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
 
-import eu.pb4.trinkets.api.TrinketsApi;
+import dev.jyx.mc.bundlebelts.compat.TrinketsCompat;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
@@ -219,7 +220,13 @@ public class StorageLogic {
 
     public static boolean isWearingBelt(Player player) {
         return player.getItemBySlot(EquipmentSlot.LEGS).is(BBItems.BUNDLE_BELT)
-                || TrinketsApi.getAttachment(player).isEquipped(BBItems.BUNDLE_BELT);
+                || isBeltInTrinketSlot(player);   // dòng này đổi
+    }
+
+    // hàm này mới
+    public static boolean isBeltInTrinketSlot(Player player) {
+        return FabricLoader.getInstance().isModLoaded("trinkets_updated")
+                && TrinketsCompat.isEquipped(player);
     }
     public static boolean canRemoveBelt(Player player) {
         return player.isCreative()

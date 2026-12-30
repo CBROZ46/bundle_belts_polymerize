@@ -2,11 +2,13 @@ package dev.jyx.mc.bundlebelts;
 
 import java.util.Objects;
 
+import dev.jyx.mc.bundlebelts.compat.TrinketsCompat;
 import dev.jyx.mc.bundlebelts.inventory.StorageLogic;
 import eu.pb4.polymer.core.api.item.PolymerCreativeModeTabUtils;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -30,6 +32,9 @@ public class BBMod implements ModInitializer {
 				StorageLogic.dropBeltContents(player);
 		});
 		BBItems.initialize();
+
+		    if (FabricLoader.getInstance().isModLoaded("trinkets_updated"))
+			TrinketsCompat.register();
 
 		CreativeModeTab beltTab = PolymerCreativeModeTabUtils.builder()
 				.title(Component.translatable("itemGroup.bundle_belts"))

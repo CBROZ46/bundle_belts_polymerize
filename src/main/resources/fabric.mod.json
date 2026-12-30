@@ -27,8 +27,6 @@
 		"minecraft": "~26.4.1",
 		"java": "~25",
 		"fabric-api": "*",
-		"trinkets-polymer-patch": "*",
-		"polymer-bundled": "*",
-		"trinkets_updated": "*"
+		"polymer-bundled": "*"
 	}
 }

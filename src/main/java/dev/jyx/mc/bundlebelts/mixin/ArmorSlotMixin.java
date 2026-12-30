@@ -2,7 +2,6 @@ package dev.jyx.mc.bundlebelts.mixin;
 
 import dev.jyx.mc.bundlebelts.BBItems;
 import dev.jyx.mc.bundlebelts.inventory.StorageLogic;
-import eu.pb4.trinkets.api.TrinketsApi;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ArmorSlot;
@@ -25,7 +24,7 @@ public class ArmorSlotMixin {
     private void onlyOneBelt(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
         if (stack.is(BBItems.BUNDLE_BELT)
                 && ((Slot) (Object) this).container instanceof Inventory inventory
-                && TrinketsApi.getAttachment(inventory.player).isEquipped(BBItems.BUNDLE_BELT))
+                && StorageLogic.isBeltInTrinketSlot(inventory.player))
             cir.setReturnValue(false);
     }
 }
