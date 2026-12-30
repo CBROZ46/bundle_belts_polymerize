@@ -1,4 +1,5 @@
 {
   "item.bundle_belts.backpack": "Backpack",
-  "item.bundle_belts.bundle_belt": "Bundle Belt"
+  "item.bundle_belts.bundle_belt": "Bundle Belt",
+  "itemGroup.bundle_belts": "Bundle Belts"
 }

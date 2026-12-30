@@ -35,7 +35,8 @@ public class BBItems {
                 DataComponents.EQUIPPABLE,
                 Equippable.builder(EquipmentSlot.LEGS)
                     .setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, BBMod.id("bundle_belt")))
-                    .build()
+                        .setDispensable(false)
+                        .build()
             )
     );
 }

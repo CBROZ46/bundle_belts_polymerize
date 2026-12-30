@@ -23,10 +23,12 @@
 		"bundle-belts-polymerize.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.20.1",
+		"fabricloader": "~0.20.1",
 		"minecraft": "~26.4.1",
-		"java": ">=25",
+		"java": "~25",
 		"fabric-api": "*",
+		"trinkets-polymer-patch": "*",
+		"polymer-bundled": "*",
 		"trinkets_updated": "*"
 	}
 }

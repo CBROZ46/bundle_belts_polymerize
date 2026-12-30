@@ -3,7 +3,10 @@
 	"package": "dev.jyx.mc.bundlebelts.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"ExampleMixin"
+		"ExampleMixin",
+		"ItemEntityPickupMixin",
+		"ArmorSlotMixin",
+		"EquippableMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

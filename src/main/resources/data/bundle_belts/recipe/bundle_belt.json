@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LLL",
+    "SGS",
+    "LLL"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "S": "minecraft:string",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "bundle_belts:bundle_belt",
+    "count": 1
+  }
+}
