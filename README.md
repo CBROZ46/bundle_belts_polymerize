@@ -12,6 +12,8 @@ This is a **Polymer fork** of [Bundle Belts (Jab's Fixed addon)](https://modrint
 
 - Equippable in the **leggings slot** and **Trinket's belt slot**
 - Open its storage with **Quick action key (default: G)**
+- Can't be taken off while it still holds bundles
+- Contents drop on death, unless `keepInventory` is enabled
 
 ### Dedicated Storage
 
@@ -76,4 +78,3 @@ This is my first try at making a Minecraft mod. I used AI as a teacher to help m
 ## Credits
 
 The original [Bundle Belts](https://modrinth.com/mod/bundle-belts-jabs-fixed-addon) was created by **Squidgical** and released under CC0-1.0 ([source code](https://github.com/Squidgical/bundle_belts)).
-
